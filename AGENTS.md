@@ -46,3 +46,8 @@ In essence, agent as the first line of defense against low-quality changes plays
 
 <!-- pi-agent-rule:9 -->
 - providing well-written documentation according to styleguides (if needed).
+
+## Skills
+
+> [!IMPORTANT]
+> Always invoke all the meta skills!

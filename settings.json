@@ -9,6 +9,10 @@
         "skills": ["sepia", "sepia-review", "sepia-write", "sepia-refactor", "sepia-recreate"]
        },
        {
+        "source": "https://github.com/Dodaios/ste80-humanizer",
+        "skills": ["ste80-humanizer"]
+       },
+       {
         "source": "https://github.com/JimLiu/baoyu-skills@v2.5.2",
         "skills": ["baoyu-format-markdown"]
        },
@@ -23,6 +27,9 @@
        {
         "source": "https://github.com/Graphify-Labs/graphify@v0.9.57",
         "skills": ["graphify"]
+       },
+       {
+        "source": "npm:pi-subagents@0.76.1"
        }
     ],
     "enableSkillCommands": true
