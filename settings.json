@@ -1,5 +1,6 @@
 {
     "packages": [
+        // skills to work with .pdf, .md and other documents
        {
         "source": "https://github.com/jamditis/claude-skills-journalism@v2.7.3",
         "skills": ["document-design", "pdf-design"]
@@ -16,6 +17,12 @@
         "source": "https://github.com/JimLiu/baoyu-skills@v2.5.2",
         "skills": ["baoyu-format-markdown"]
        },
+
+       // skills to work with codebases
+       {
+        "source": "https://github.com/pydantic/skills",
+        "skills": ["pydantic"]
+       },
        {
         "source": "https://github.com/nicobailon/visual-explainer@v0.11.0",
         "skills": ["visual-explainer"]
@@ -28,6 +35,8 @@
         "source": "https://github.com/Graphify-Labs/graphify@v0.9.57",
         "skills": ["graphify"]
        },
+
+       // subagents skills
        {
         "source": "npm:pi-subagents@0.76.1"
        }

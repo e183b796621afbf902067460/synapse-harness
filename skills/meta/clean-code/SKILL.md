@@ -1,12 +1,12 @@
 ---
 name: clean-code
-description: Always invoke on new session start! «Clean code» is the base of good architecture (whether it's a code or text, doesn't matter).
-user-invocable: false
+description: User invokable! «Clean code» is the base of good architecture (whether it's a code or text, doesn't matter).
+user-invocable: true
 ---
 
 # clean-code
 
-«Clean architecture» focuses on the idea that *«clean code» is the base of good architecture*: all those details we mentioned below, and everything else revisited along the way, will play a critical role in the entire design when the system is deployed in production!
+«Clean architecture» focuses on the idea that «clean code» is the base of good architecture: all those details we mentioned below, and everything else revisited along the way, will play a critical role in the entire design when the system is deployed in production!
 
 *Any codebase is only useful to the degree to which it can be easily changed*, — we write code to respond to some needs, and these requirements are rarely frozen: if the codebase can't be changed (and we know reality does change), then it's useless, — *having a «clean code» is an absolute requirement for it to be modified, hence the importance of «clean code»*.
 
@@ -122,13 +122,13 @@ This section is about documenting code from within the code — *good code is se
 > One important distinction: documenting code isn't the same as adding comments to it!
 
 > [!IMPORTANT]
-> **Code documentation is important!** It might be easy to get lost in the values of variables of objects across functions and methods: for this reason, stating this information will make it easier for future readers of the code.
+> **Code documentation is important!** It might be easy to get lost in the values of variables of objects across functions and methods: for this reason, stating this information will make it easier for future readers of the code, — *it's meant to represent explanation, not justification*!
 
 <!-- clean-code-rule -->
 As a general rule, **we must aim to have as few code comments as possible because our code must be self-documenting**: if we make an effort to use the right abstractions (like dividing the responsibilities in the code throughout meaningful functions or objects), and we name things clearly, then comments shouldn't be needed, — **comments in code are a symptom of our inability to express our code correctly**.
 
 > [!TIP]
-> Before writing a comment, try to see if you can express the same meaning using only code (that is, by adding a new function or, or using better variable names).
+> Before writing a comment, try to see if you can express the same meaning using only code (that is, by adding a new `function` or, or using better variable names).
 
 However, in some cases, it's impossible to avoid adding a comment in code: this is typically the case when something in the code must be done for a particular technical nuance that's not trivial at first glance. In that case, *our mission is to be as concice as possible and explain in the best possible way what the problem is, and why' we're taking this specific path in the code so that the reader can understand the context*.
 
@@ -138,27 +138,67 @@ However, in some cases, it's impossible to avoid adding a comment in code: this 
 > [!IMPORTANT]
 > Code comments are evil! Sometimes a necessary evil, but nonetheless something we should try to avoid as much as possible!
 
+Documentation on code is different: that refers to documenting the design or architecture within the code itself, to make it clear, and that's a positive force! *And for the documentation to be of any value, everyone on the team must agree that it is somnething that requires manual intervention, hence the effort required*!
+
 > [!IMPORTANT]
-> Documentation on code is different: that refers to documenting the design or architecture within the code itself, to make it clear, and that's a positive force!
+> **The important part is that the documentation must be ready and available to all members of the team!**
+
+*Documentation requires manual and constant maintenance (this have to be detailed), and as the code changes, it will have to be updated*! You could make the lives of a potential readers much easier, if you place a documentation on the `functions` you write so that others can understand their workings in the same way as you assumed, and this is the reason for documentation to be written because it is intended to be read by others.
+
+<!-- clean-code-rule -->
+As a general rule to apply, *documenting the expected input and output of a `function` (or any other part of the codebase) is a good practice* (that gives the readers useful information) that will help the readers of that `function` understand how it is supposed to work, and how they can take advantage of it.
+
+The documentation that comes with code is also part of the deliverable: therefore, *when someone is making a change, it's equally important to also update the corresponding part of the documentation to the code that was just changed*, regardless of whether it's a wiki, `*.md` file, or docstrings! **And documentation needs to be verbose and detailed to be effective**!
 
 #### Annotations
 
-...
+Annotations let you specify the expected type of some variables (or the expected type of the returned value of the `function`) that have been defined: *and it's actually any kind of metadata that can help you get a better idea of what that variable actually represents*, this is merely informative for the reader of the code so that they can get an idea of these expected types.
+
+> [!IMPORTANT]
+> **Adding annotations pays off!**
+
+The idea of type hinting is to have extra tools to check the correct use of types throughout the code and to hint to the developer if any incompatabilities are detected: there're useful tools that run checks around the data types in order to find potential problems, a sort of linters that will check the semantics of the types used in code.
+
+> [!TIP]
+> We can leverage annotations to make our code more expressive!
+
+Types or built-ins aren't the only kind of thing we can use as annotations: basically, *everything that is valid in the scope could be used as annotations*, and, therefore, *we can create meaningful names and abstractions for types in our codebase* (e.g. using `pydantic` models in Python to represent complex data types)! The basic idea behind this is that now the semantics extend to more meaningful concepts, making it even easier for developers (and agents) to understand what the code means, or what is expected at a given point.
+
+It's also true that a part of the information previously contained in the docs (whether it's a docstring or doc-comment) can now be moved to the annotations (there's simply no longer the need to indicate the types of the parameters in the docstrings/doc-comments as we can use annotations).
 
 ### Tooling
 
-...
+It's a good investment to configure tooling on the codebase and use it at the same level as the rest of the tools.
 
 ## General Traits of «Good Codebase»
 
-Here we start building knowledge around the idea that any codebase (in general) must be of much better quality in order to be readable and therefore maintainable: we take a look at *general «clean design» ideas*, review *general principles of software engineering* making the focus on writing more maintainable codebases and cover a set of *OOP design principles* (and how to implement them in certain programming languages) and learn how they solve problems by leveraging a better and more maintainable solutions.
+Here we start building knowledge around the idea that any codebase (in general) must be of much better quality in order to be readable and therefore maintainable: we take a look at general «clean design» ideas, review general principles of software engineering making the focus on writing more maintainable codebases and cover a set of OOP design principles (and how to implement them in certain programming languages) and learn how they solve problems by leveraging a better and more maintainable solutions.
 
-In particular, the Agent will learn how *dependency injection* (DI) makes the codebase more convenient to read and maintain, how to use *decorators* to improve our codebase: we put everything in action for *reusing code*, *separating responsibilities*, and *creating more granular classes and functions*. Another practical point is how to use DI and decorators to our advantage to *simplify complex and repetitive signatures*.
+In particular, we'll learn how **dependency injection** (DI) makes the codebase more convenient to read and maintain, how to use **decorators** to improve our codebase: *we put everything in action for reusing code, separating responsibilities, and creating more granular classes and functions*. Another practical point is how to use DI and decorators to our advantage to simplify complex and repetitive signatures.
 
-We go further and learn about *coroutines* and the basics of *asynchronous programming*.
+We go further and learn about **coroutines** and the basics of **asynchronous programming**.
+
+### Design Patterns
+
+In design patterns, we want to decouple parts of our code from specific implementations and rely on abstract interfaces or contracts: to make our code more flexible and extensible by creating the proper abstractions needed (which means having new classes that encapsulate pat of the logic).
+
+> [!TIP]
+> Create a small abstractions around how we interpret things in our code, and we can reuse these abstractions in more parts of our codebase: if we later decide to change any abstraction, we can make that change in a single place only.
+
+### Dependency Injection (DI)
+
+When we explore «best practices» for object-oriented design, we might want to use concepts like DI, in which we design our code to depend on interfaces that declare a contract.
 
 ## Unit Testing and Refactoring
 
-It is very important to have *unit tests* in any codebase that claims to be maintainable, and *refactoring* is a pre-requisite to make your codebase evolve and possible to maintain over a long period of time, and this is why unit tests are crucial for this — the secret for good testing lies not so much on the tests themselves, but on having testable codebase.
+It is very important to have **unit tests** in any codebase that claims to be maintainable, and refactoring is a pre-requisite to make your codebase evolve and possible to maintain over a long period of time, and this is why unit tests are crucial for this — the secret for good testing lies not so much on the tests themselves, but on having testable codebase.
+
+> [!NOTE]
+> Actually, the tests also work as actionable documentation for our codebase!
 
 Code also can be tested in a Docker image.
+
+## ...
+
+> [!IMPORTANT]
+> **Always try to write code as simple as possible, and keep it self-explanatory!**
