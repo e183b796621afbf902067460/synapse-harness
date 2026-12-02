@@ -1,0 +1,18 @@
+[project]
+name = "abc-orchestrator"
+version = "0.0.1"
+description = "ABC orchestrator agent for the synapse-harness."
+dependencies = ["synapse-providers-sdk", "productivizer"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["orchestrator"]
+
+[synapse.orchestrator]
+instructions = "You are the ABC orchestrator. Delegate analysis and report findings."

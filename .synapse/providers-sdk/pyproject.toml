@@ -1,0 +1,32 @@
+[project]
+name = "synapse-providers-sdk"
+dynamic = ["version", "dependencies"]
+description = "Connection settings for the model providers the synapse-harness talks to."
+
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning>=0.7.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.uv-dynamic-versioning]
+vcs = "git"
+style = "pep440"
+bump = true
+fallback-version = "0.0.0"
+
+[tool.uv]
+package = true
+
+[tool.hatch.metadata.hooks.uv-dynamic-versioning]
+dependencies = [
+    "pydantic>=2.10.6,<3",
+    "pydantic-settings>=2.7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["providers_sdk"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["tests"]

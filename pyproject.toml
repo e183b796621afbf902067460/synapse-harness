@@ -22,12 +22,26 @@ package = false
 
 [tool.hatch.metadata.hooks.uv-dynamic-versioning]
 dependencies = [
+    "pydantic>=2.10.6,<3",
+    "pydantic-settings>=2.7",
     "pydantic-ai-pax>=0.77.0",
-    "pydantic-ai-slim[cli]",
+    "pydantic-ai-slim[cli, typesafe, openai, retries]",
     "loguru>=0.7.3",
     "graphifyy>=0.9.57",
-    "markitdown>=0.1.7",
+    "markitdown[pdf]>=0.1.7",
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src"]
+bypass-selection = true
+
+[tool.uv.sources]
+synapse-providers-sdk = { workspace = true }
+productivizer = { workspace = true }
+
+[tool.uv.workspace]
+members = [
+    ".synapse/providers-sdk",
+
+    "src/abc-orchestrator",
+    "src/productivizer",
+]
