@@ -1,33 +1,48 @@
 """The ABC orchestrator: Pydantic AI runs the loop, Pax is the terminal in front of it."""
 
 from asyncio import run
+from collections.abc import Sequence
 
 from pydantic_ai import Agent
 from pydantic_ai.agent import AgentSpec
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
+from pydantic_ai.toolsets import AbstractToolset, FunctionToolset
 from that_depends import BaseContainer, Provide
-from that_depends.providers import Factory
+from that_depends.providers import List, Singleton
 
 from orchestrator.settings import SynapseOrchestratorSettings
-from orchestrator.toolsets import TOOLSETS
+from orchestrator.toolsets.arithmetic import add, divide, multiply
 
 
 class IoC(BaseContainer):
-    """The settings `main` is injected with."""
+    """What `main` is injected with: the settings, and the toolsets the agent may call."""
 
-    settings: Factory[SynapseOrchestratorSettings] = Factory(SynapseOrchestratorSettings)
+    toolsets: List[AbstractToolset[None]] = List(
+        Singleton(FunctionToolset[None], [add, divide, multiply], id="arithmetic"),
+    )
+    settings: Singleton[SynapseOrchestratorSettings] = Singleton(SynapseOrchestratorSettings)
 
 
 @IoC.inject
-async def main(settings: SynapseOrchestratorSettings = Provide[IoC.settings]) -> None:
+async def main(
+    toolsets: Sequence[AbstractToolset[None]] = Provide[IoC.toolsets],
+    settings: SynapseOrchestratorSettings = Provide[IoC.settings],
+) -> None:
     """Run the orchestrator against the terminal."""
     provider = OpenAIProvider(
-        base_url=str(settings.provider.base_url),
-        api_key=settings.provider.api_key.get_secret_value(),
+        base_url=str(settings.base_url),
+        api_key=settings.api_key.get_secret_value(),
     )
     spec = AgentSpec.from_file(settings.abc_orchestrator)
-    agent = Agent.from_spec(spec, model=OpenAIChatModel(spec.model, provider=provider), toolsets=TOOLSETS)  # fmt: skip  # pyrefly: ignore[bad-argument-type]
+    agent = Agent.from_spec(
+        spec=spec,
+        model=OpenAIChatModel(
+            model_name=spec.model,  # pyrefly: ignore[bad-argument-type]
+            provider=provider,
+        ),
+        toolsets=toolsets,
+    )
     await agent.to_cli()
 
 

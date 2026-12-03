@@ -1,8 +1,12 @@
 """Connection settings for a model provider."""
 
+import inspect
+from pathlib import Path
+
 from pydantic import HttpUrl, SecretStr
 from pydantic_settings import (
     BaseSettings,
+    DotEnvSettingsSource,
     PydanticBaseSettingsSource,
     PyprojectTomlConfigSettingsSource,
     SettingsConfigDict,
@@ -12,10 +16,11 @@ from pydantic_settings import (
 class SynapseOpenAICompatibleProviderSettings(BaseSettings):
     """Where a provider lives and how to authenticate to it.
 
-    The endpoint is ordinary configuration, so it is read from the `[synapse.provider]` table of the
-    nearest `pyproject.toml`; the key is a secret, so it is read from `.env`. Both files are
-    resolved against the working directory, because a provider knows nothing about the layout of
-    the application that composes it.
+    The endpoint is ordinary configuration, read from the `[synapse.provider]` table of a
+    `pyproject.toml`; the key is a secret, read from `.env`. Both files are read from the package
+    that defines the settings class being instantiated, so they are found whatever the working
+    directory is: a workspace under `src/` keeps its own `.env` and `[synapse.provider]`, and the
+    class that inherits this one is what decides which workspace that is.
     """
 
     model_config = SettingsConfigDict(
@@ -40,10 +45,11 @@ class SynapseOpenAICompatibleProviderSettings(BaseSettings):
         dotenv_settings: PydanticBaseSettingsSource,
         file_secret_settings: PydanticBaseSettingsSource,
     ) -> tuple[PydanticBaseSettingsSource, ...]:
-        """Add `pyproject.toml`, below the environment, above the defaults."""
+        """Read `pyproject.toml` below the environment, and `.env` beside the defining package."""
+        workspace = Path(inspect.getfile(settings_cls)).resolve().parent.parent
         return (
             init_settings,
             env_settings,
-            dotenv_settings,
-            PyprojectTomlConfigSettingsSource(settings_cls),
+            DotEnvSettingsSource(settings_cls, env_file=workspace / ".env", env_file_encoding="utf-8"),
+            PyprojectTomlConfigSettingsSource(settings_cls, toml_file=workspace / "pyproject.toml"),
         )
