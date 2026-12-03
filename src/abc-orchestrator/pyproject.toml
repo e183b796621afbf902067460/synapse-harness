@@ -14,5 +14,5 @@ package = true
 [tool.hatch.build.targets.wheel]
 packages = ["orchestrator"]
 
-[synapse.orchestrator]
-instructions = "You are the ABC orchestrator. Delegate analysis and report findings."
+[synapse.provider]
+base_url = "https://routerai.ru/api/v1"
