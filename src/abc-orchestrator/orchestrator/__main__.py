@@ -25,17 +25,17 @@ class IoC(BaseContainer):
 
 
 @IoC.inject
-async def main(
+def main(
     toolsets: Sequence[AbstractToolset[None]] = Provide[IoC.toolsets],
     settings: SynapseOrchestratorSettings = Provide[IoC.settings],
-) -> None:
-    """Run the orchestrator against the terminal."""
+) -> Agent:
+    """Build the orchestrator agent that `python -m orchestrator` and Pax both run."""
     provider = OpenAIProvider(
         base_url=str(settings.base_url),
         api_key=settings.api_key.get_secret_value(),
     )
     spec = AgentSpec.from_file(settings.abc_orchestrator)
-    agent = Agent.from_spec(
+    return Agent.from_spec(
         spec=spec,
         model=OpenAIChatModel(
             model_name=spec.model,  # pyrefly: ignore[bad-argument-type]
@@ -43,8 +43,10 @@ async def main(
         ),
         toolsets=toolsets,
     )
-    await agent.to_cli()
+
+
+agent: Agent = main()
 
 
 if __name__ == "__main__":
-    run(main())
+    run(agent.to_cli())
