@@ -1,5 +1,5 @@
 [project]
-name = "productivizer"
+name = "synapse-productivizer"
 version = "0.0.1"
 description = "Productivizer agent for the synapse-harness."
 

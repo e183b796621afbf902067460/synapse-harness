@@ -2,7 +2,12 @@
 name = "abc-orchestrator"
 version = "0.0.1"
 description = "ABC orchestrator agent for the synapse-harness."
-dependencies = ["synapse-providers-sdk", "productivizer"]
+dependencies = [
+    "synapse-providers-sdk",
+    "synapse-productivizer",
+    "pydantic-ai-slim[openai, spec]>=2.77.0",
+    "that-depends>=3.9.2",
+]
 
 [build-system]
 requires = ["hatchling"]

@@ -40,7 +40,7 @@ bypass-selection = true
 
 [tool.uv.sources]
 synapse-providers-sdk = { workspace = true }
-productivizer = { workspace = true }
+synapse-productivizer = { workspace = true }
 
 [tool.uv.workspace]
 members = [

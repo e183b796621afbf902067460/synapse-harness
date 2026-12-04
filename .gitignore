@@ -129,3 +129,9 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Pax state, if XDG is ever pointed into the checkout
+.pax/
+
+# Byte-compiled Python
+__pycache__/
