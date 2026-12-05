@@ -48,6 +48,8 @@ members = [
 
     "src/abc-orchestrator",
     "src/productivizer",
+
+    "scripts/install",
 ]
 
 [tool.ruff]
@@ -169,4 +171,5 @@ search-path = [
 
     "src/abc-orchestrator",
     "src/productivizer",
+    "scripts/install",
 ]

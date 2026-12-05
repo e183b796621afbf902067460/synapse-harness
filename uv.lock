@@ -11,6 +11,7 @@ resolution-markers = [
 members = [
     "abc-orchestrator",
     "synapse-harness",
+    "synapse-install",
     "synapse-productivizer",
     "synapse-providers-sdk",
 ]
@@ -113,6 +114,12 @@ sdist = { url = "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c0314
 wheels = [
     { url = "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl", hash = "sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309", size = 67548, upload-time = "2026-03-19T14:22:23.645Z" },
 ]
+
+[[package]]
+name = "bash"
+version = "0.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/42/30/4870d449947581ff48f213c206d103e9458b0070dbc436c50b1b95007043/bash-0.6.tar.gz", hash = "sha256:2f79cb477d2763e6a24ca89314daef03b4cd899e02acec2635c95ea942736c68", size = 2838, upload-time = "2016-05-30T19:56:39.711Z" }
 
 [[package]]
 name = "beartype"
@@ -2550,6 +2557,25 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.7" },
     { name = "pyrefly", specifier = "==0.52.0" },
     { name = "ruff", specifier = "==0.14.8" },
+    { name = "that-depends", specifier = ">=3.9.2" },
+]
+
+[[package]]
+name = "synapse-install"
+version = "0.0.1"
+source = { editable = "scripts/install" }
+dependencies = [
+    { name = "bash" },
+    { name = "loguru" },
+    { name = "pydantic-settings" },
+    { name = "that-depends" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "bash", specifier = "==0.6" },
+    { name = "loguru", specifier = ">=0.7.3" },
+    { name = "pydantic-settings", specifier = ">=2.7" },
     { name = "that-depends", specifier = ">=3.9.2" },
 ]
 
