@@ -16,7 +16,7 @@ The main goal of the skill is to understand that «clean code» isn't just a nic
 
 Along the same lines are the concepts of **formatting** and **documenting** the codebase, we will discover that they play a fundamental role in keeping the codebase maintainable, readable and workable.
 
-It's an introduction to the main tools to set up a development environment in general (whether it's Python or any other programming language). It also includes some guidelines for maintaining readable codebases, such as tools for **static analysis**, **documentation**, **type checking**, **code formatting**, and other tools to work more effectively.
+It's an introduction to the main tools to set up a development environment in general (whether it's Python or any other programming language). It also includes some guidelines for maintaining readable codebases, such as tools for **static analysis**, **documentation**, **type checking**, **code formatting**, **consistent layout**, and other tools to work more effectively.
 
 We'll analyze the importance of adopting a good **coding guidelines** for any project realizing that maintaining the codebase aligned to a reference is a continuous task, we will see how we can get help from **automated tools** that will ease our work, we'll discuss how to configure tools that will automatically run on any project as part of the CI build.
 
@@ -26,6 +26,9 @@ The goal of this chapter is to have an idea of what «clean code» is, why it's 
 - having standard formatting is a key component in any project for the sake of it's maintainability;
 - how to make the code self-documenting;
 - how to configure tools to automate static verifications on the code (and how to use them).
+
+> [!IMPORTANT]
+> It would be wise for the team to write convention for the code, and then only focus on the essence of the code.
 
 ### Introduction
 
@@ -84,7 +87,7 @@ It might still be a good investment to pay off its technical debt because at som
 > [!IMPORTANT]
 > However, **«clean code» is something else that goes far beyond coding standards, formatting, linting tools, and other checks regarding the layout of the code, — «clean code» is about achieving quality codebase and building a system that s robust and maintainable** (a piece of code or an entire component can be 100% compliant with standards and still not satisfy these requirements)!
 
-Even though formatting is a necessary part of clean code, but it doesn't end there, not paying attention to the code structure has some perils: *for this reason, we'll analyze the problems with a bad code structure and how to address them*! There are more considerations to take into account, such as documenting design decisions in the code and using tools to leverage automatic quality checks as much as possible!
+Even though formatting is a necessary part of «clean code», but it doesn't end there, not paying attention to the code structure has some perils: *for this reason, we'll analyze the problems with a bad code structure and how to address them*! There are more considerations to take into account, such as documenting design decisions in the code and using tools to leverage automatic quality checks as much as possible!
 
 To sum this up: **we can say that «clean code» goes way beyond coding styles, and it's something more meaningful to the maintainability of the code and the quality of the codebase, — however, formatting code correctly is important to work efficiently.**
 
@@ -168,11 +171,80 @@ It's also true that a part of the information previously contained in the docs (
 
 ### Tooling
 
-It's a good investment to configure tooling on the codebase and use it at the same level as the rest of the tools.
+In this section, we will explore how to configure some basic tools and automatically run checks on code, what the goal of leveraging part of the repetitive verification checks: it takes a configuration file, and then it presents a command-line tool that will run some checks on the codebase, and if the tool detects some errors while scanning the files, it might prompt the user about them, and it will suggest automatically applying a fixing patch, when applicable.
+
+> [!TIP]
+> It's a good investment to configure tooling on the codebase and use it at the same level as the rest of the tools: *document the coding standards*, and then enforce them in configuration files for the tools that will run automatically.
+
+This is an important point: remember that code must be readable, understanable and maintainable, so only we can determine what is good or bad code, we must invest time in code reviews, thinking about what is good code, and how readable and understandable it is! When analyzing code, you must ask such questions as:
+
+- is this code easy to understand and follow?
+- does it speak in terms of the domain of the problem?
+- would a new developer (regardless of whether he's a person or an agent) joining the team be able to understand it, and work with it effectively?
+
+> [!NOTE]
+> The idea of using tools is to have a repeatable and automatic way of running certain checks, and also that these tools must be configured as part of the continuous integration (CI) build.
+
+**Code formatting**, **consistent layout**, and **proper indentation** are required but not sufficient traits to have in a codebase: these are things that we, *as engineers with a high sense of quality*, would take for granted, so we would read and write code far beyond the basic concepts of it's layout! So we can invest our time more effectively by looking at actual patterns in the code in order to understand its true meaning and provide valuable results!
+
+All of these checks must be automated, they must be part of the tests or checklist, and this, in turn, must be part of the continuous integration (CI) build: *if these checks do not pass, make the build fail*, — **this is the only way to actually ensure the continuity of the strucutre of the code at all times**, — it also serves as an objective parameter for the team to have as a reference (the build will fail, making it something objective)!
+
+*These tools must enforce some standards* — generally, they're configurable (using special files), and it would be perfectly fine for each repository to have it's own configuration.
+
+> [!TIP]
+> *We may constantly tune the configuration file* (remember, reality does change), trying to achieve a stable state in order to better comply with the coding guidelines!
+
+If you detect a recurrent pattern in the codebase that is error-prone, **invest some time in defining your own rules**: these tools are extensible, *and you can write your own validation modules to run right alongside the regular checks*.
+
+#### Type Consistency
+
+Many tools for checking type consistency have been developed... There're multiple tools, and you might even choose to use a different one, but in general, the same principles apply regardless of the specific tool: the important part is to have an automatic way of validating changes, and adding these validations as part of the CI build! Any tool for checking type consistency will analyze all of the files in your codebase, checking of inconsistencies in the use of types: this is useful since, most of the time, it will detect actual bugs early, but sometimes it can give false positive.
+
+> [!TIP]
+> In general, *always try not to break the invariants you set in the code*, and avoid intermediate invalid states as much as possible because that will make your code easier to reason about and rely on fewer side-effects!
+
+It's important to note that for any type consistency tool to be useful, we have to be careful with the type annotations we declare in the codebase: *if we're too generic with the types set, we might miss some cases in which the tool could report legitimate problems*! The problem is that if some part of the code passes these parameters by mistake, a tool won't report an error!
+
+> [!IMPORTANT]
+> **We're more strict about the types set for the parameters!**
+
+#### Generic Validations
+
+There're many tools for checking the structure of code (to check for errors on the type management of our codebase): they're all configurable and are as easy to use (validate against a wider range of parameters) as running the command they provide.
+
+These tools run over a set of files, and check the compliance of the code against the provided standard (whether it's PEP-8 or something else), they also include extra checks for more complicated situations that exceed the provided standard.
+
+#### Automatic Formatting
+
+Besides just checking for adherence to standards by means of tooling, it would be useful to automatically format the code directly (according to the conventions of the language): there're multiple tools that automatically format code (most of the tools that validate compliance with the standard also have a mode to rewrite the code and make it standard-compliant), and the're also configurable and adaptable to each specific codebase.
+
+> [!NOTE]
+> It's the only way to ensure the differences in the code are kept to a minimum: if the code always respects the same structure, changes in the code will only show up in pull requests with the actual changes that were made, and no extra cosmetic modifications!
+
+And it's also convenient because, *by formatting the code directly through a tool we can focus on the crux of the problem at hand*! On more complex codebases the idea of using it can be seen clearly: it's also a good idea to have a tool that will validate the codebase against the standard, and fail the process if it doesn't pass the validation.
+
+#### Pre-Commit Hooks and Makefile
+
+On `pre-commit`. Set up a `pre-commit` hook to automatically check, validate and format the code only on the regions of the code that were just changed — this way, the codebase can get aligned to the coding standards, at staged intervals, as changes being made.
+
+On `Makefile`. In Unix development environments, the most common way of working is through `Makefile` — this is a powerful tool that let us configure commands to be run in the codebases, mostly for compiling, running, and so on! Besides this, we can use a `Makefile` in the root of our repository, with some commands configured to run checks on the formatting and conventions of the code, automatically: *a good approach for this would be to have targets for the tests, `pre-commit` checks, and then have another one runs altogether, and if any of these steps fail, consider the entire process a failure*.
+
+It's worth mentioning that the use of a `Makefile` comes in handy for a couple of reasons:
+
+- first, there's a single and easy way to perform the most repetitive tasks automatically;
+- second, it's good to leverage the `Makefile` as much as possible, and that means configuring your CI tool to also call the commands in the `Makefile`, and this weay there's a standardized way of running the main tasks in your codebase.
+
+> [!NOTE]
+> It's a good investment to configure both: `pre-commit` and `Makefile`.
+
+To conclude this section on tools that format the code automatically: all the tools are great and push the codebases toward a canonical standard!
 
 ## General Traits of «Good Codebase»
 
 Here we start building knowledge around the idea that any codebase (in general) must be of much better quality in order to be readable and therefore maintainable: we take a look at general «clean design» ideas, review general principles of software engineering making the focus on writing more maintainable codebases and cover a set of OOP design principles (and how to implement them in certain programming languages) and learn how they solve problems by leveraging a better and more maintainable solutions.
+
+> [!IMPORTANT]
+> **Remember, code can still be utterly compliant with the provided standards and still not be of good quality!**
 
 In particular, we'll learn how **dependency injection** (DI) makes the codebase more convenient to read and maintain, how to use **decorators** to improve our codebase: *we put everything in action for reusing code, separating responsibilities, and creating more granular classes and functions*. Another practical point is how to use DI and decorators to our advantage to simplify complex and repetitive signatures.
 
@@ -198,7 +270,11 @@ It is very important to have **unit tests** in any codebase that claims to be ma
 
 Code also can be tested in a Docker image.
 
-## ...
+## In Conclusion
+
+We now have a general idea of what «clean code» actually is, and a workable interpretation of it, which will serve us as a reference point for the rest of review and refactoring processes, and more importantly: *we now understand that «clean code» is something much more important that the structure and layout of the codebase, we have to focus on how ideas are represented in the code to see if they're correct*!
+
+«Clean code» is about readability, maintainability of the code, keeping technical debt to a minimum, and effectively communicating our ideas in the code so that others can understand what we intended to write in the first place, and adherence to coding styles or guidelines is important for multiple reasons: this is a condition that is necessary, but not sufficient, and since it is a minimal requirement every solid codebase must comply with, it's clear that it is something better leave to the tools (and therefore, automating all of these checks becomes critical).
 
 > [!IMPORTANT]
 > **Always try to write code as simple as possible, and keep it self-explanatory!**
