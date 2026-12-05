@@ -1,5 +1,6 @@
 """Settings for the installer, read from the `[synapse.base-env]` table of its own `pyproject.toml`."""
 
+from importlib.resources import files
 from pathlib import Path
 from typing import ClassVar
 
@@ -11,18 +12,19 @@ from pydantic_settings import (
     SettingsConfigDict,
 )
 
+from install.misc import packaged
+
 
 class InstallSettings(BaseSettings):
     """Where the installer clones the harness, and where it puts the command.
 
-    The values live in `pyproject.toml` beside the `install` package, because they describe the
-    release rather than the machine: they change when the repository does, not when someone runs
-    the installer. An environment variable overrides each one, so a machine can still choose its
-    own paths.
+    The values live in `pyproject.toml`, because they describe the release rather than the machine:
+    they change when the repository does, not when someone runs the installer. An environment
+    variable overrides each one, so a machine can still choose its own paths.
     """
 
-    ROOT: ClassVar[Path] = Path(__file__).resolve().parent.parent
-    """This installer's directory, absolute, so its own files are found whatever the working directory is."""
+    PACKAGE: ClassVar[Path] = Path(str(files(__package__)))
+    """Where this package's own files are, whether installed as a wheel or imported from a checkout."""
 
     model_config = SettingsConfigDict(
         pyproject_toml_table_header=("synapse", "base-env"),
@@ -33,7 +35,7 @@ class InstallSettings(BaseSettings):
     """The repository the installer clones, or pulls into an existing checkout."""
 
     install_dir: Path
-    """Where the checkout lives: an existing directory, never created on the checkout's behalf."""
+    """Where the checkout lives: created when it does not exist yet."""
 
     bin_dir: Path
     """Where the `synapse-harness` launcher is written."""
@@ -46,8 +48,8 @@ class InstallSettings(BaseSettings):
 
     @property
     def script(self) -> Path:
-        """The launcher written into `bin_dir`, beside the `install` package this module belongs to."""
-        return self.ROOT / ".sh"
+        """The launcher template, which ships inside the package so a wheel install has it too."""
+        return packaged(self.PACKAGE, ".sh")
 
     @property
     def launcher(self) -> Path:
@@ -67,5 +69,5 @@ class InstallSettings(BaseSettings):
         return (
             init_settings,
             env_settings,
-            PyprojectTomlConfigSettingsSource(settings_cls, toml_file=cls.ROOT / "pyproject.toml"),
+            PyprojectTomlConfigSettingsSource(settings_cls, toml_file=packaged(cls.PACKAGE, "pyproject.toml")),
         )

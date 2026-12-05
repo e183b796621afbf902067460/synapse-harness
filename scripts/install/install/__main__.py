@@ -14,7 +14,7 @@ from pydantic import HttpUrl
 from that_depends import BaseContainer, Provide
 from that_depends.providers import Singleton
 
-from install.misc import InstallError, require
+from install.misc import require
 from install.settings import InstallSettings
 
 
@@ -47,8 +47,7 @@ def _is_checkout(path: Path) -> bool:
 
 def install(settings: InstallSettings) -> None:
     """Clone the harness, or fast-forward the checkout that is already there."""
-    if not settings.install_dir.is_dir():
-        raise InstallError(f"{settings.install_dir} does not exist; create it first!")
+    settings.install_dir.mkdir(parents=True, exist_ok=True)
     [
         _pull(to=settings.install_dir)
         if _is_checkout(settings.install_dir)

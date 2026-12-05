@@ -19,6 +19,13 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["install"]
 
+# The installer reads its own `pyproject.toml` for `[synapse.base-env]` and the launcher template
+# from `.sh`, so both must travel with the package: a wheel installed by `uvx` has no repository
+# checkout above it to read them from.
+[tool.hatch.build.targets.wheel.force-include]
+"pyproject.toml" = "install/pyproject.toml"
+".sh" = "install/.sh"
+
 [synapse.base-env]
 repository_url = "https://github.com/e183b796621afbf902067460/synapse-harness.git"
 install_dir = "~/.local/share/synapse-harness"
