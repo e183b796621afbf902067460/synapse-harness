@@ -5,9 +5,11 @@ from collections.abc import Sequence
 
 from pydantic_ai import Agent
 from pydantic_ai.agent import AgentSpec
+from pydantic_ai.capabilities import Thinking
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.toolsets import AbstractToolset, FunctionToolset
+from pydantic_ai_harness import PydanticAIDocs
 from that_depends import BaseContainer, Provide
 from that_depends.providers import List, Singleton
 
@@ -18,7 +20,7 @@ from orchestrator.toolsets.arithmetic import add, divide, multiply
 class IoC(BaseContainer):
     """What `main` is injected with: the settings, and the toolsets the agent may call."""
 
-    toolsets: List[AbstractToolset[None]] = List(
+    toolsets: List[AbstractToolset[None]] = List(  # https://pydantic.dev/docs/ai/tools-toolsets/toolsets/
         Singleton(FunctionToolset[None], [add, divide, multiply], id="arithmetic"),
     )
     settings: Singleton[SynapseOrchestratorSettings] = Singleton(SynapseOrchestratorSettings)
@@ -42,6 +44,7 @@ def main(
             provider=provider,
         ),
         toolsets=toolsets,
+        capabilities=[Thinking(effort="medium"), PydanticAIDocs()],
     )
 
 

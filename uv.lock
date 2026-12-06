@@ -2553,7 +2553,7 @@ requires-dist = [
     { name = "pre-commit", specifier = ">=4.6.0" },
     { name = "pydantic", specifier = ">=2.10.6,<3" },
     { name = "pydantic-ai-pax", specifier = ">=0.77.0" },
-    { name = "pydantic-ai-slim", extras = ["cli", "openai", "retries", "spec", "typesafe"], specifier = ">=2.77.0" },
+    { name = "pydantic-ai-slim", extras = ["cli", "openai", "retries", "skills", "spec", "typesafe"], specifier = ">=2.77.0" },
     { name = "pydantic-settings", specifier = ">=2.7" },
     { name = "pyrefly", specifier = "==0.52.0" },
     { name = "ruff", specifier = "==0.14.8" },

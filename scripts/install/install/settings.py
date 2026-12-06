@@ -42,9 +42,9 @@ class InstallSettings(BaseSettings):
 
     @field_validator("install_dir", "bin_dir", mode="before")
     @classmethod
-    def _expand_home_dir_path(cls, value: str) -> Path:
+    def _expanduser(cls, path: str) -> Path:
         """Turn a configured path into an absolute one, so `~` means the same to every reader."""
-        return Path(value).expanduser()
+        return Path(path).expanduser()
 
     @property
     def script(self) -> Path:
