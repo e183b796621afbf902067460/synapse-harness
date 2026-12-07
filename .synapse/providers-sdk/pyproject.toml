@@ -23,6 +23,7 @@ package = true
 dependencies = [
     "pydantic>=2.10.6,<3",
     "pydantic-settings>=2.7",
+    "pydantic-ai-slim[openai]>=2.77.0",
 ]
 
 [tool.hatch.build.targets.wheel]

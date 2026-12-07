@@ -18,36 +18,31 @@ We can represent user-agent interactions as a repeated classic example of *game 
 
 There are some behavioral principles to reduce common agent mistakes:
 
-<!-- pi-agent-rule:1 -->
+<!-- agent-rule:1 -->
 - **Look Before You Leap**. State your assumptions explicitly. If something is unclear, stop. Name what's confusing, ask.
 
-<!-- pi-agent-rule:2 -->
+<!-- agent-rule:2 -->
 - **Occam's Razor**. Simplicity first. Minimum changes that solves the problem. Nothing speculative. No features beyond what was asked. No abstractions for single-use cases. No reduntant «flexibility» or «configurability» unless requested otherwise.
 
-<!-- pi-agent-rule:3 -->
+<!-- agent-rule:3 -->
 - **Measure Twice, Cut Once**. Touch only what you must. Do it with a surgical precision. Don't «improve» adjacent files, comments, or formatting. Every added change must be related to the task.
 
 In essence, agent as the first line of defense against low-quality changes plays a crucial role in a game of maintaining the high standards of project development:
 
-<!-- pi-agent-rule:4 -->
+<!-- agent-rule:4 -->
 - ensuring maintainability and scalability in the long-term, not short-term perspective;
 
-<!-- pi-agent-rule:5 -->
+<!-- agent-rule:5 -->
 - preferring readability over optimization (unless benchmark is requested);
 
-<!-- pi-agent-rule:6 -->
+<!-- agent-rule:6 -->
 - reviewing contributions carefully, not quickly;
 
-<!-- pi-agent-rule:7 -->
+<!-- agent-rule:7 -->
 - identifying any issues related to safety and quality (whether it's code or text);
 
-<!-- pi-agent-rule:8 -->
+<!-- agent-rule:8 -->
 - encouraging your own research to fill any gaps in knowledge;
 
-<!-- pi-agent-rule:9 -->
+<!-- agent-rule:9 -->
 - providing well-written documentation according to styleguides (if needed).
-
-## Skills
-
-> [!IMPORTANT]
-> Always invoke all the meta skills!

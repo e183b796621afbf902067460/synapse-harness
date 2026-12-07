@@ -8,10 +8,13 @@ from pydantic_ai.agent import AgentSpec
 from pydantic_ai.capabilities import Thinking
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
+from pydantic_ai.providers.system_one import SystemOneProvider
 from pydantic_ai.toolsets import AbstractToolset, FunctionToolset
-from pydantic_ai_harness import PydanticAIDocs
+from pydantic_ai_harness import Coder, PydanticAIDocs, SmartSearch, Permissions
 from that_depends import BaseContainer, Provide
 from that_depends.providers import List, Singleton
+
+from providers_sdk.models.routerai import RouterAIDecisionModel
 
 from orchestrator.settings import SynapseOrchestratorSettings
 from orchestrator.toolsets.arithmetic import add, divide, multiply
@@ -33,8 +36,15 @@ def main(
 ) -> Agent:
     """Build the orchestrator agent that `python -m orchestrator` and Pax both run."""
     provider = OpenAIProvider(
-        base_url=str(settings.base_url),
+        base_url=settings.base_url.unicode_string(),
         api_key=settings.api_key.get_secret_value(),
+    )
+    judge: RouterAIDecisionModel = RouterAIDecisionModel(
+        model_name="perplexity/pplx-decider-v1.2",
+        provider=SystemOneProvider(
+            base_url=settings.base_url.unicode_string(),
+            api_key=settings.api_key.get_secret_value(),
+        ),
     )
     spec = AgentSpec.from_file(settings.abc_orchestrator)
     return Agent.from_spec(
@@ -44,7 +54,12 @@ def main(
             provider=provider,
         ),
         toolsets=toolsets,
-        capabilities=[Thinking(effort="medium"), PydanticAIDocs()],
+        capabilities=[
+            PydanticAIDocs(),
+            Thinking(effort="medium"),
+            SmartSearch(model=judge),  # https://pydantic.dev/docs/ai/harness/smart-search/
+            Coder(),
+        ],
     )
 
 
