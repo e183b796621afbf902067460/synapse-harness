@@ -132,6 +132,7 @@ dmypy.json
 
 # Pax state, if XDG is ever pointed into the checkout
 .pax/
+.pydantic-ai-harness/
 
 # Byte-compiled Python
 __pycache__/

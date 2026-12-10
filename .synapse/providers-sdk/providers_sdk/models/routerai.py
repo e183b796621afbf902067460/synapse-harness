@@ -7,8 +7,8 @@ request to the documented path; the body stays exactly as `SystemOneModel` build
 """
 
 import httpx2
+from pydantic_ai.models.decision import DecisionModelSettings
 from pydantic_ai.models.system_one import SystemOneModel
-from pydantic_ai.settings import ModelSettings
 
 
 class RouterAIDecisionModel(SystemOneModel):
@@ -19,7 +19,7 @@ class RouterAIDecisionModel(SystemOneModel):
     to the one it publishes.
     """
 
-    def _build_request(self, body: dict[str, object], model_settings: ModelSettings) -> httpx2.Request:
+    def _build_request(self, body: dict[str, object], model_settings: DecisionModelSettings) -> httpx2.Request:
         """The request `SystemOneModel` builds, addressed to `<base_url>/decisions`."""
         request = super()._build_request(body, model_settings)
         for suffix in ("/systemone", "/v1/systemone"):

@@ -2530,7 +2530,7 @@ wheels = [
 
 [[package]]
 name = "synapse-harness"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "graphifyy" },
     { name = "loguru" },
@@ -2589,12 +2589,14 @@ name = "synapse-providers-sdk"
 source = { editable = ".synapse/providers-sdk" }
 dependencies = [
     { name = "pydantic" },
+    { name = "pydantic-ai-slim", extra = ["openai"] },
     { name = "pydantic-settings" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "pydantic", specifier = ">=2.10.6,<3" },
+    { name = "pydantic-ai-slim", extras = ["openai"], specifier = ">=2.77.0" },
     { name = "pydantic-settings", specifier = ">=2.7" },
 ]
 
